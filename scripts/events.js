@@ -38,7 +38,7 @@ async function filterDishesFromSpecificIngredient() {
             generateIngredientList(dishes);
         }else{
             isUserInputEmpty();
-        }a
+        }
     }
     catch (error){
         console.log(error.message);
