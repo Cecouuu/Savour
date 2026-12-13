@@ -56,7 +56,7 @@ export function startingEvents () {
     })
 }
 function generateIngredientList(dishesArray){
-    if (dishesArray.length === 0){
+    if (dishesArray.length === 0){a
         errorCaught.style.display = "none";
         invalidInputResponse.style.display = `flex`;
         invalidInputResponse.textContent = "There is no match of what you are looking!";
