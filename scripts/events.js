@@ -19,7 +19,7 @@ import {generateCard} from "./renderCards.js";
 const submitDish = document.querySelector("#submitDish");
 const dishTextArea = document.querySelector("#dishTextArea");
 const dishRespondBox = document.querySelector(".dishRespondBox");
-const heroContainer = document.querySelector("#hero-container")
+const heroContainer = document.querySelector("#hero-container");
 const invalidInputResponse = document.querySelector("#invalidInputResponse");
 
 async function filterDishesFromSpecificIngredient() {
@@ -27,7 +27,7 @@ async function filterDishesFromSpecificIngredient() {
         const dishes = await dishesArray(dishTextArea.value);
 
         if (dishes === undefined || dishes === null){
-            throw new Error(`API has error ${dishes.status}`);
+            throw new console.error(`API has null or undefined results!`);
         }
 
         if (dishTextArea.value === ""){
@@ -54,10 +54,9 @@ async function filterDishesFromSpecificIngredient() {
         })
     }
     catch (error){
-        dishRespondBox.classList.remove("dishRespondBoxActive")
-        const errorCaught = document.createElement("h1")
-        errorCaught.textContent = "Error appeared in API request!"
         dishRespondBox.classList.remove("dishRespondBoxActive");
+        const errorCaught = document.createElement("h1");
+        errorCaught.textContent = "Error appeared in API request!";
         heroContainer.appendChild(errorCaught);
     }
 }
