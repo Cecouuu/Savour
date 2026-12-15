@@ -15,6 +15,9 @@
 
 export async function dishesArray(inputValue) {
     try {
+        if (inputValue === "") {
+            return false;
+        }
         const response = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${inputValue.trim().toLowerCase().replaceAll(" ", "_")}`);
         if (!response.ok){
             throw new Error(`Server error ${response.status}`);

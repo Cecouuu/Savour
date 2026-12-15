@@ -23,55 +23,33 @@ const heroContainer = document.querySelector("#hero-container");
 const invalidInputResponse = document.querySelector("#invalidInputResponse");
 const errorCaught = document.createElement("h1");
 heroContainer.appendChild(errorCaught);
+errorCaught.style.display = "none";
 
 async function filterDishesFromSpecificIngredient() {
     try{
         const dishes = await dishesArray(dishTextArea.value);
         errorCaught.style.display = "none";
-
-        if (dishes === undefined || dishes === null || dishes[0] === ""){
-            throw new Error()
+        if (dishes === undefined || dishes === null ){
+            throw new Error("No dishes found, API request failed.");
         }
+        if (dishes){
+            isArrayEmpty(dishes);
+            if (dishes){
+                dishRespondBox.classList.add("dishRespondBoxActive");
+                dishRespondBox.replaceChildren("");
+                invalidInputResponse.style.display = `none`;
 
-        if (dishTextArea.value === ""){
-            invalidInputResponse.style.display = `flex`;
-            invalidInputResponse.textContent = "There is no match of what you are looking!";
-            heroContainer.appendChild(invalidInputResponse);
-            dishRespondBox.classList.remove("dishRespondBoxActive");
-            return console.log("There is no match of what you are looking!");
-        }
-        dishRespondBox.classList.add("dishRespondBoxActive");
-        dishRespondBox.replaceChildren("");
-        invalidInputResponse.style.display = `none`;
-        for (const dish of dishes){
-            if (dish === null){
-                invalidInputResponse.style.display = `flex`;
-                invalidInputResponse.textContent = "There is no match of what you are looking!";
-                heroContainer.appendChild(invalidInputResponse);
-                dishRespondBox.classList.remove("dishRespondBoxActive");
-                console.log("There is no match of what you are looking!");
-                break;
-            }
-            else {
-                generateCard(dishRespondBox, dish);
+                dishes.forEach((dish)=> { generateCard(dishRespondBox, dish); });
+            }else{
+                return isUserInputEmpty();
             }
         }
-        // dishes.forEach(dish => {
-        //     if (dish === null){
-        //         invalidInputResponse.style.display = `flex`;
-        //         invalidInputResponse.textContent = "There is no match of what you are looking!";
-        //         heroContainer.appendChild(invalidInputResponse);
-        //         dishRespondBox.classList.remove("dishRespondBoxActive");
-        //         return console.log("There is no match of what you are looking!");
-        //     }
-        //     else{
-        //         generateCard(dishRespondBox, dish);
-        //     }
-        // })
     }
     catch (error){
         console.log(error.message);
         dishRespondBox.classList.remove("dishRespondBoxActive");
+        invalidInputResponse.style.display = `none`;
+
         errorCaught.style.display = "flex";
         errorCaught.textContent = "Error appeared in API request!";
     }
@@ -81,4 +59,25 @@ export function startingEvents () {
     submitDish.addEventListener(`click`, () =>{
         filterDishesFromSpecificIngredient();
     })
+}
+function isArrayEmpty(dishesArray){
+    if (dishesArray.length === 0){
+        errorCaught.style.display = "none";
+        invalidInputResponse.style.display = `flex`;
+        invalidInputResponse.textContent = "There is no match of what you are looking!";
+        heroContainer.appendChild(invalidInputResponse);
+        dishRespondBox.classList.remove("dishRespondBoxActive");
+        console.log("There is no match of what you are looking!");
+        return false;
+    }
+}
+function isUserInputEmpty(){
+    if (dishTextArea.value === ""){
+        errorCaught.style.display = "none";
+        invalidInputResponse.style.display = `flex`;
+        invalidInputResponse.textContent = "You must type something before the search!";
+        heroContainer.appendChild(invalidInputResponse);
+        dishRespondBox.classList.remove("dishRespondBoxActive");
+        console.log("You must type something before the search!");
+    }
 }
