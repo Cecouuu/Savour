@@ -21,13 +21,16 @@ const dishTextArea = document.querySelector("#dishTextArea");
 const dishRespondBox = document.querySelector(".dishRespondBox");
 const heroContainer = document.querySelector("#hero-container");
 const invalidInputResponse = document.querySelector("#invalidInputResponse");
+const errorCaught = document.createElement("h1");
+heroContainer.appendChild(errorCaught);
 
 async function filterDishesFromSpecificIngredient() {
     try{
         const dishes = await dishesArray(dishTextArea.value);
+        errorCaught.style.display = "none";
 
-        if (dishes === undefined || dishes === null){
-            throw new console.error(`API has null or undefined results!`);
+        if (dishes === undefined || dishes === null || dishes[0] === ""){
+            throw new Error()
         }
 
         if (dishTextArea.value === ""){
@@ -40,24 +43,37 @@ async function filterDishesFromSpecificIngredient() {
         dishRespondBox.classList.add("dishRespondBoxActive");
         dishRespondBox.replaceChildren("");
         invalidInputResponse.style.display = `none`;
-        dishes.forEach(dish => {
+        for (const dish of dishes){
             if (dish === null){
                 invalidInputResponse.style.display = `flex`;
                 invalidInputResponse.textContent = "There is no match of what you are looking!";
                 heroContainer.appendChild(invalidInputResponse);
                 dishRespondBox.classList.remove("dishRespondBoxActive");
-                return console.log("There is no match of what you are looking!");
+                console.log("There is no match of what you are looking!");
+                break;
             }
-            else{
+            else {
                 generateCard(dishRespondBox, dish);
             }
-        })
+        }
+        // dishes.forEach(dish => {
+        //     if (dish === null){
+        //         invalidInputResponse.style.display = `flex`;
+        //         invalidInputResponse.textContent = "There is no match of what you are looking!";
+        //         heroContainer.appendChild(invalidInputResponse);
+        //         dishRespondBox.classList.remove("dishRespondBoxActive");
+        //         return console.log("There is no match of what you are looking!");
+        //     }
+        //     else{
+        //         generateCard(dishRespondBox, dish);
+        //     }
+        // })
     }
     catch (error){
+        console.log(error.message);
         dishRespondBox.classList.remove("dishRespondBoxActive");
-        const errorCaught = document.createElement("h1");
+        errorCaught.style.display = "flex";
         errorCaught.textContent = "Error appeared in API request!";
-        heroContainer.appendChild(errorCaught);
     }
 }
 
