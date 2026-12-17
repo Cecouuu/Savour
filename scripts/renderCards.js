@@ -22,11 +22,12 @@ export function generateCard(dishRespondBox, dish){
     cardImage.alt = dish.strMeal;
     cardImage.classList.add("cardImage");
 
-    const cardTitle = document.createElement("h1");
+    const cardTitle = document.createElement("h2");
     cardTitle.classList.add("cardTitle");
     cardTitle.textContent = dish.strMeal;
 
     cardBody.appendChild(cardImage);
     cardBody.appendChild(cardTitle);
     dishRespondBox.appendChild(cardBody);
+    dishRespondBox.classList.add("dishRespondBoxActive");
 }
